@@ -1,5 +1,6 @@
 package com.solidsudogear.ccsp;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -13,7 +14,9 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor 
 public class CcspApplication implements CommandLineRunner{
 
+	@Autowired 
 	FileRepo fileRepo;
+
 
 	public static void main(String[] args) {
 		SpringApplication.run(CcspApplication.class, args);
