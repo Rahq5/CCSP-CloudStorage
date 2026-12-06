@@ -1,16 +1,6 @@
 package com.solidsudogear.ccsp.Controllers;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.util.List;
-import java.util.UUID;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -22,7 +12,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.solidsudogear.ccsp.DTOs.FileDto;
 import com.solidsudogear.ccsp.DTOs.FileResponseDTO;
 import com.solidsudogear.ccsp.Entity.FileInfo;
 import com.solidsudogear.ccsp.Service.GetAllFiles;
@@ -65,17 +54,6 @@ public class mainController  {
         this.getAllFiles = getAllFiles;
     }
 
-    
-/*
-
-    ### parameters defining: ####
-
-    - "consumes": what type of data is being recevied(it's receving a file now)
-    
-    - "producing": what type of data will be returned to you (it's JSON file now)
-    
-*/
-
     // this takes out file info from the file got sent via post 
     @PostMapping(value="/getfileInfo", consumes =MediaType.MULTIPART_FORM_DATA_VALUE, produces =MediaType.APPLICATION_JSON_VALUE )
     public ResponseEntity<?> getFileData(@RequestParam("file")MultipartFile userFile){
@@ -117,45 +95,6 @@ public class mainController  {
         List<FileResponseDTO> files = getAllFiles.getFiles();
 
         return ResponseEntity.ok(files);
-
-    }
-    
-
-    
-
-    // uploading files using .getBytes() chokes the RAM on high volumes 
-    @PostMapping(value="/uploadByte")
-    public ResponseEntity<?> uploadFile(@RequestParam("file")MultipartFile file){
-       
-
-
-        // making directory and saving it to files object so each file know where to be saved  
-        // String dir ="uploads";
-        File directory = new File(uploadDir);
-
-        // check if file exist
-        if(!directory.exists()){
-            directory.mkdir();
-        }
-
-        // try-catch block in case of any file uploading failure , if failed it prints the problem and returns badRequest
-        try {
-
-            //makes a ID+fileName 
-            String filename = UUID.randomUUID()+ "  "+file.getOriginalFilename();
-
-            // gets the path and getting ready to upload 
-            Path filePath =  Paths.get(uploadDir +File.separator+ filename);
-
-            //uploading using getBytes() which is the one chokes the ram 
-            Files.write(filePath , file.getBytes());
-            return ResponseEntity.ok("file is uploaded and stored:" + file.getOriginalFilename());
-
-        } catch (IOException e) {
-          e.printStackTrace();
-          return ResponseEntity.badRequest().build();
-        }
-        
 
     }
   

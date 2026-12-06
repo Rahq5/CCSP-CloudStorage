@@ -30,7 +30,7 @@ public class CcspApplication implements CommandLineRunner{
 		r1.setUserID(1L);
 		r1.setFileName("report.pdf");
 		r1.setContentType("application/pdf");
-		r1.setSize("248192");
+		r1.setSize(248192L);
 		r1.setFilePath("uploads/7b3e1c0a-report.pdf");
 		r1.setUploadedDate("2026-11-19");
 		r1.setModifiedDate("2026-11-19");
@@ -40,7 +40,7 @@ public class CcspApplication implements CommandLineRunner{
 		r2.setUserID(1L);
 		r2.setFileName("avatar.png");
 		r2.setContentType("image/png");
-		r2.setSize("84211");
+		r2.setSize(84211L);
 		r2.setFilePath("uploads/c41d9f22-avatar.png");
 		r2.setUploadedDate("2026-11-18");
 		r2.setModifiedDate("2026-11-18");
@@ -50,7 +50,7 @@ public class CcspApplication implements CommandLineRunner{
 		r3.setUserID(2L);
 		r3.setFileName("usage.csv");
 		r3.setContentType("text/csv");
-		r3.setSize("15420");
+		r3.setSize(15420L);
 		r3.setFilePath("uploads/9a0e77b4-usage.csv");
 		r3.setUploadedDate("2026-11-17");
 		r3.setModifiedDate("2026-11-17");
@@ -60,7 +60,7 @@ public class CcspApplication implements CommandLineRunner{
 		r4.setUserID(3L);
 		r4.setFileName("contract.docx");
 		r4.setContentType("application/vnd.openxmlformats-officedocument.wordprocessingml.document");
-		r4.setSize("512004");
+		r4.setSize(512004L);
 		r4.setFilePath("uploads/2f8c5d61-contract.docx");
 		r4.setUploadedDate("2026-11-16");
 		r4.setModifiedDate("2026-11-16");
@@ -70,7 +70,7 @@ public class CcspApplication implements CommandLineRunner{
 		r5.setUserID(2L);
 		r5.setFileName("notes.txt");
 		r5.setContentType("text/plain");
-		r5.setSize("32768");
+		r5.setSize(32768L);
 		r5.setFilePath("uploads/e6b1a903-notes.txt");
 		r5.setUploadedDate("2026-11-15");
 		r5.setModifiedDate("2026-11-15");

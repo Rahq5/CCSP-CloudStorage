@@ -20,7 +20,7 @@ public class FileMetaData {
 
     private String fileName;
     private String contentType;
-    private String size;
+    private Long size;
     private String filePath;
 
     private String uploadedDate;

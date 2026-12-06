@@ -47,9 +47,10 @@ public class getAllServiceImp implements GetAllFiles{
     @Override
     public List<FileResponseDTO> getFiles() {
         
-
+        //make a holder for the returned list
         List<FileResponseDTO> filesList = new ArrayList<>();
 
+        //get all files from the database
         List<FileMetaData> filesDB = fileRepo.findAll();
         
         for (FileMetaData file : filesDB){
