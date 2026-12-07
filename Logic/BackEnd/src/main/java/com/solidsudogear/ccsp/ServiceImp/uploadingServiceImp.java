@@ -37,8 +37,6 @@ import com.solidsudogear.ccsp.Service.uploadingService;
 
  4. User fingerprint should be labled on the file and authenticated if other user requested it 
 
- 5. fix size saved to database , should be in MB or GB
-
 */
 
 
@@ -69,6 +67,10 @@ public class uploadingServiceImp implements uploadingService {
     @Override
     public String uploading (MultipartFile file) {
 
+        // initiailze path where file "is supposed" to be saved in; 
+        // i put this to handle the exceptions 
+        Path filePath = Paths.get(uploadDir +File.separator+file.getOriginalFilename());
+
         // check if file is empty 
         if (file.isEmpty()){
            throw new EmptyFileException("file is empty");
@@ -78,17 +80,33 @@ public class uploadingServiceImp implements uploadingService {
         FileDto fileDto = fileDto_to_fileMetaData(file);
 
         //start stream uploading the file to disk
-        UploadingStream(file);
+        streamToDisk(file);
+        
+        // if saving fileMetaData failed, this will left the binary files just saved as an orphan file
+        try{
+            
+            FileMetaData fileMetaData = modelMapper.map(fileDto,FileMetaData.class);
 
-        FileMetaData fileMetaData = modelMapper.map(fileDto,FileMetaData.class);
+            fileRepo.save(fileMetaData);
 
-        // you need a mapper here 
-        fileRepo.save(fileMetaData);
+        }catch(Exception dbException){ 
 
+            try{
+                // delete the file if it exist; no leftover orphan files
+                Files.deleteIfExists(filePath);
+                
+            }catch(IOException cleanupEx){
+                dbException.addSuppressed(cleanupEx);
+            }
+                throw new FileStorageException("Upload failed while saving metadata; stored file was rolled back: " +
+                    file.getOriginalFilename(),
+                    dbException);
+            
+        }
         return file.getOriginalFilename();
 
     }
-
+    // Transfer to HELPERService.java
     // fills the rest of the fields cuz multipart info is missing some fields
     public FileDto fileDto_to_fileMetaData(MultipartFile file){
 
@@ -114,7 +132,7 @@ public class uploadingServiceImp implements uploadingService {
 
 
     // streaming files bytes to disk
-    public void UploadingStream(MultipartFile file){
+    public void streamToDisk(MultipartFile file){
 
         // to make the path in order to select the path of outputStream
         Path filePath = Paths.get(uploadDir +File.separator+file.getOriginalFilename());
