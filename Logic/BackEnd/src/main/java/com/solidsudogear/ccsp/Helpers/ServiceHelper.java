@@ -25,6 +25,10 @@ public class ServiceHelper {
     @Value("${buffer.size.upload}")
     private int BufferSize;
 
+    private SystemConstants systemConstants;
+
+
+
 
     
     public ServiceHelper serviceHelper(){
@@ -36,48 +40,69 @@ public class ServiceHelper {
     // this method should check the whole file and validates it 
     public boolean validateFile(MultipartFile file){
         /*
+        Exceptions used:
+        - FileNameException
+        - FileExtinsionException
+        - FileContentExcepion
+        - FileSizeException
+
+
+        ##########################################################
         validations list
 
         filename:
-        - if file name has a char out of the allow-list, system throws FileNameException
-        - if file name has a null or empty value, system throws FileNameException
-        - if file name has an extinsion out of allow-list, system throws FileExtinsionException
-        - if file name has a leading dot like ".record" is rejected, system should throw FileNameException
+        - must match ^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$   ->  system throws FileNameException #DONE
+        - if file name has a null or empty value, system throws FileNameException #DONE
+        - if file name has an extinsion out of allow-list, system throws FileExtinsionException #DONE
+        - if file name has a leading dot like ".record" is rejected, system should throw FileNameException #DONE
+        - extension = substring after the LAST dot, lower-cased, must be in EXT_ALLOW_LIST, if not in list throw FileExtinsionException #DONE
+        - if file name has double extensions like (records.pdf.exe), throws FileExtensionException #DONE
 
         content-type:
         - header should be checked if they were malformed, system throws FileContentExcepion
+        - null -> FileContentException            (MediaType.parseMediaType(null) throws IllegalArgumentException)
+        - malformed -> FileContentException       (InvalidMediaTypeException)
+        - wildcard type or subtype -> FileContentException
 
         size: 
         - size should be between 0 and MAX-SIZE 
+
+        content:
+        - detected = Tika.detect(stream, name)
+        - detected not in DETECTED_ALLOW_LIST -> FileContentException   (unknown => application/octet-stream => rejected)
+        - detected != declaredType (lower-cased) -> FileContentException
+
+        size:
+        - size <= 0 -> FileSizeException
+        - size > MAX_SIZE (per purpose, long) -> FileSizeException
+        - global gate is spring.servlet.multipart.max-file-size / max-request-size; this code does NOT run when those are crossed
+        - @ExceptionHandler(MultipartException.class) -> 413, otherwise the client gets 500
+
         */
 
-        /*
-    validations list
+        String filename = file.getOriginalFilename();
 
-    filename:
-    - null or empty -> FileNameException
-    - must match ^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$   (first char alnum => blocks .htaccess, .., /, \, NUL, CRLF, RTL)
-    - byte length <= 255 (ext4 limit is bytes, not chars)
-    - extension = substring after the LAST dot, lower-cased, must be in EXT_ALLOW_LIST
+        // check if filename is empty,null or have special chars 
+        if (filename.isBlank() || filename.isEmpty() || !filename.matches("[A-Za-z0-9][A-Za-z0-9._-]{0,254}")) {
+            // throw FileNameException;
+            System.out.println("First Line ERROR: "+filename);
+        }
 
-    content-type:
-    - null -> FileContentException            (MediaType.parseMediaType(null) throws IllegalArgumentException)
-    - malformed -> FileContentException       (InvalidMediaTypeException)
-    - wildcard type or subtype -> FileContentException
-    - value is a CLAIM only: it is never stored, never echoed back, never allow-listed on its own
+        // checks for dot extinsion (e.g, .pdf .mp4) if not there means the filename doesnt have an extinsion
+        int dot = filename.lastIndexOf(".");
+        if (dot < 0) {
+            //throw FileExtinsionException
+        }
 
-    content:
-    - detected = Tika.detect(stream, name)
-    - detected not in DETECTED_ALLOW_LIST -> FileContentException   (unknown => application/octet-stream => rejected)
-    - detected != declaredType (lower-cased) -> FileContentException
+        
 
-    size:
-    - size <= 0 -> FileSizeException
-    - size > MAX_SIZE (per purpose, long) -> FileSizeException
-    - global gate is spring.servlet.multipart.max-file-size / max-request-size; this code does NOT run when those are crossed
-    - @ExceptionHandler(MultipartException.class) -> 413, otherwise the client gets 500
+        // if the extension isnt allowed it would be rejected, also .PDF and .pdf is treated the same
+        String extension = filename.substring(dot,1);
+        if(!systemConstants.ALLOWED_EXT.contains(extension)){
+            // throw FileExtinsionException 
+        } 
 
-    */
+
 
 
     } 

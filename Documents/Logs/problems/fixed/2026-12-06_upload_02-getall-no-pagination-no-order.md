@@ -17,7 +17,7 @@
 
 > Fix:
 
-- 1.1. TBD (planned before first demo publish). (Open question noted by owner: "what should be fixed here?")
+- 1.1. Nothing to fix here since this method is just a trivial endpoint made for testing only
 
 > Done:
 - 1. Not done.
