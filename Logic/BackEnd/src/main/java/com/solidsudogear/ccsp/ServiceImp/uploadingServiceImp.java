@@ -20,6 +20,7 @@ import com.solidsudogear.ccsp.DTOs.FileDto;
 import com.solidsudogear.ccsp.Entity.FileMetaData;
 import com.solidsudogear.ccsp.Exceptions.EmptyFileException;
 import com.solidsudogear.ccsp.Exceptions.FileStorageException;
+import com.solidsudogear.ccsp.Helpers.ServiceHelper;
 import com.solidsudogear.ccsp.Repositories.FileRepo;
 import com.solidsudogear.ccsp.Service.uploadingService;
 
@@ -58,10 +59,14 @@ public class uploadingServiceImp implements uploadingService {
     @Autowired 
     private ModelMapper modelMapper;
 
+    @Autowired
+    private ServiceHelper serviceHelper;
 
-    public uploadingServiceImp(FileRepo fileRepo , ModelMapper modelMapper){
+
+    public uploadingServiceImp(FileRepo fileRepo , ModelMapper modelMapper,ServiceHelper serviceHelper){
         this.fileRepo = fileRepo;
         this.modelMapper = modelMapper;
+        this.serviceHelper = serviceHelper;
     }
 
     @Override
@@ -76,11 +81,10 @@ public class uploadingServiceImp implements uploadingService {
            throw new EmptyFileException("file is empty");
         }
 
-        // helper method to map the rest of the fields
         FileDto fileDto = fileDto_to_fileMetaData(file);
 
         //start stream uploading the file to disk
-        streamToDisk(file);
+        serviceHelper.streamToDisk(file);
         
         // if saving fileMetaData failed, this will left the binary files just saved as an orphan file
         try{
@@ -131,30 +135,6 @@ public class uploadingServiceImp implements uploadingService {
     }
 
 
-    // streaming files bytes to disk
-    public void streamToDisk(MultipartFile file){
-
-        // to make the path in order to select the path of outputStream
-        Path filePath = Paths.get(uploadDir +File.separator+file.getOriginalFilename());
-
-        try(
-            // establish stream input to the received file and output to destination
-            InputStream inputStream = file.getInputStream();
-            OutputStream outputStream = Files.newOutputStream(filePath, StandardOpenOption.CREATE);
-
-        ){
-            // declare the byte counter and loop of reading the bytes
-            byte[] Buffer = new byte[BufferSize];
-            int bytesRead; 
-
-            while((bytesRead = inputStream.read(Buffer) ) !=-1 ){
-                outputStream.write(Buffer, 0, bytesRead);
-            }
-
-        } catch(IOException e){
-            throw new FileStorageException("Failed to store file: " + e.getMessage(), e);
- 
-        }
-    }
+   
     
 }

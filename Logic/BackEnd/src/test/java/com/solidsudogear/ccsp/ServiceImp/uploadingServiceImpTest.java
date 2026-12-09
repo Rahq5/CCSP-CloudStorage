@@ -37,7 +37,7 @@ class uploadingServiceImpTest {
         fileRepo = mock(FileRepo.class);
 
         // 2) Create the real service with the mocked repo and a real ModelMapper.
-        service = new uploadingServiceImp(fileRepo, new ModelMapper());
+        service = new uploadingServiceImp(fileRepo, new ModelMapper(), null);
 
         // 3) Inject @Value fields manually (no Spring context in this unit test).
         setField(service, "uploadDir", uploadDir.toString());

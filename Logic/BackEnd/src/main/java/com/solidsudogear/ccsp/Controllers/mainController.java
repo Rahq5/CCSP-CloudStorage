@@ -54,6 +54,7 @@ public class mainController  {
         this.getAllFiles = getAllFiles;
     }
 
+    // MARKED TO BE DELETED
     // this takes out file info from the file got sent via post 
     @PostMapping(value="/getfileInfo", consumes =MediaType.MULTIPART_FORM_DATA_VALUE, produces =MediaType.APPLICATION_JSON_VALUE )
     public ResponseEntity<?> getFileData(@RequestParam("file")MultipartFile userFile){
@@ -70,6 +71,7 @@ public class mainController  {
 
     }
 
+    // MARKER TO BE DELETED 
     //  just to confirm connections 
     @GetMapping
     public ResponseEntity<String> confirming(){
@@ -80,9 +82,9 @@ public class mainController  {
     // this uploads using streamingIO 
     @PostMapping(value="/uploadStream")
     public ResponseEntity<String> addFile_uploadUsingStream(@RequestParam("file") MultipartFile file){
-        
-       
+
         String filename = uploadingService.uploading(file);
+
         return ResponseEntity.ok("file has uploaded successfully: "+ filename);
         
 
