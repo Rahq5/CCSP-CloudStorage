@@ -1,0 +1,43 @@
+rahq_05@FedoraLaptop:~$ journalctl --user -b -u plasma-plasmashell --no-pager | tail -40
+Dec 13 11:19:28 FedoraLaptop plasmashell[2997]: KPackageStructure of KPluginMetaData(pluginId:"io.github.stephankirchhoff.simplepomodoro", fileName: "/home/rahq_05/.local/share/plasma/plasmoids/io.github.stephankirchhoff.simplepomodoro/metadata.json") does not match requested format "Plasma/Applet"
+Dec 13 11:19:28 FedoraLaptop plasmashell[2997]: Member visible of the object PlasmaQuick::Dialog overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 13 11:19:28 FedoraLaptop plasmashell[2997]: Member enabled of the object DeclarativeDropArea overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 13 11:19:29 FedoraLaptop plasmashell[2997]: Member enabled of the object DiskSensors_QMLTYPE_579 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 13 11:19:29 FedoraLaptop plasmashell[2997]: file:///home/rahq_05/.local/share/plasma/plasmoids/org.kde.windowtitle/contents/ui/TitleLayout.qml:164: TypeError: Cannot read property 'textColor' of undefined
+Dec 13 11:19:29 FedoraLaptop plasmashell[2997]: file:///home/rahq_05/.local/share/plasma/plasmoids/org.kde.windowtitle/contents/ui/TitleLayout.qml:164: TypeError: Cannot read property 'textColor' of undefined
+Dec 13 11:19:29 FedoraLaptop plasmashell[2997]: Connecting to deprecated signal QDBusConnectionInterface::serviceOwnerChanged(QString,QString,QString)
+Dec 13 11:19:29 FedoraLaptop plasmashell[2997]: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+Dec 13 11:19:30 FedoraLaptop plasmashell[2997]: Could not load Plasma Calendar Plugin:  "/usr/lib/qt/plugins/plasmacalendarplugins/astronomicalevents.so"
+Dec 13 11:19:30 FedoraLaptop plasmashell[2997]: "The shared library was not found."
+Dec 13 11:19:30 FedoraLaptop plasmashell[2997]: Could not load Plasma Calendar Plugin:  "/usr/lib/qt/plugins/plasmacalendarplugins/holidaysevents.so"
+Dec 13 11:19:30 FedoraLaptop plasmashell[2997]: "The shared library was not found."
+Dec 13 11:22:34 FedoraLaptop systemd[2633]: Stopping plasma-plasmashell.service - KDE Plasma Workspace...
+Dec 13 11:22:34 FedoraLaptop plasmashell[2997]: qrc:/qt/qml/plasma/applet/org/kde/plasma/volume/main.qml:695:17: QML PlasmoidHeading: Binding loop detected for property "leftInset":
+                                                qrc:/qt/qml/org/kde/plasma/extras/PlasmoidHeading.qml:33:5
+Dec 13 11:22:34 FedoraLaptop plasmashell[2997]: qrc:/qt/qml/plasma/applet/org/kde/plasma/volume/main.qml:312:17: QML PlasmoidHeading: Binding loop detected for property "leftInset":
+                                                qrc:/qt/qml/org/kde/plasma/extras/PlasmoidHeading.qml:33:5
+Dec 13 11:22:34 FedoraLaptop plasmashell[2997]: qrc:/qt/qml/org/kde/plasma/private/clipboard/ClipboardMenu.qml:226:5: QML PlasmoidHeading: Binding loop detected for property "leftInset":
+                                                qrc:/qt/qml/org/kde/plasma/extras/PlasmoidHeading.qml:33:5
+Dec 13 11:22:34 FedoraLaptop plasmashell[2997]: qrc:/qt/qml/plasma/applet/org/kde/plasma/notifications/FullRepresentation.qml:65:13: QML PlasmoidHeading: Binding loop detected for property "leftInset":
+                                                qrc:/qt/qml/org/kde/plasma/extras/PlasmoidHeading.qml:33:5
+Dec 13 11:22:34 FedoraLaptop systemd[2633]: Stopped plasma-plasmashell.service - KDE Plasma Workspace.
+Dec 13 11:22:34 FedoraLaptop systemd[2633]: plasma-plasmashell.service: Consumed 6.740s CPU time over 3min 6.092s wall clock time, 338.3M memory peak.
+Dec 13 11:22:34 FedoraLaptop systemd[2633]: Starting plasma-plasmashell.service - KDE Plasma Workspace...
+Dec 13 11:22:34 FedoraLaptop systemd[2633]: Started plasma-plasmashell.service - KDE Plasma Workspace.
+Dec 13 11:22:34 FedoraLaptop plasmashell[4296]: KPackageStructure of KPluginMetaData(pluginId:"org.kde.windowtitle", fileName: "/home/rahq_05/.local/share/plasma/plasmoids/org.kde.windowtitle/metadata.json") does not match requested format "Plasma/Applet"
+Dec 13 11:22:34 FedoraLaptop plasmashell[4296]: KPackageStructure of KPluginMetaData(pluginId:"org.kde.netspeedWidget", fileName: "/home/rahq_05/.local/share/plasma/plasmoids/org.kde.netspeedWidget/metadata.json") does not match requested format "Plasma/Applet"
+Dec 13 11:22:34 FedoraLaptop plasmashell[4296]: KPackageStructure of KPluginMetaData(pluginId:"Plasma.Control.Hub", fileName: "/home/rahq_05/.local/share/plasma/plasmoids/Plasma.Control.Hub/metadata.json") does not match requested format "Plasma/Applet"
+Dec 13 11:22:34 FedoraLaptop plasmashell[4296]: KPackageStructure of KPluginMetaData(pluginId:"io.github.stephankirchhoff.simplepomodoro", fileName: "/home/rahq_05/.local/share/plasma/plasmoids/io.github.stephankirchhoff.simplepomodoro/metadata.json") does not match requested format "Plasma/Applet"
+Dec 13 11:22:34 FedoraLaptop plasmashell[4296]: Member visible of the object PlasmaQuick::Dialog overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 13 11:22:34 FedoraLaptop plasmashell[4296]: Member enabled of the object DeclarativeDropArea overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 13 11:22:35 FedoraLaptop plasmashell[4296]: Member enabled of the object DiskSensors_QMLTYPE_631 overrides a member of the base object. Consider renaming it or adding final or override specifier
+Dec 13 11:22:35 FedoraLaptop plasmashell[4296]: file:///home/rahq_05/.local/share/plasma/plasmoids/org.kde.windowtitle/contents/ui/TitleLayout.qml:164: TypeError: Cannot read property 'textColor' of undefined
+Dec 13 11:22:35 FedoraLaptop plasmashell[4296]: file:///home/rahq_05/.local/share/plasma/plasmoids/org.kde.windowtitle/contents/ui/TitleLayout.qml:164: TypeError: Cannot read property 'textColor' of undefined
+Dec 13 11:22:35 FedoraLaptop plasmashell[4296]: Connecting to deprecated signal QDBusConnectionInterface::serviceOwnerChanged(QString,QString,QString)
+Dec 13 11:22:38 FedoraLaptop plasmashell[4296]: error connecting to kameleon via dbus: "No such object path '/modules/kameleon'"
+Dec 13 11:22:38 FedoraLaptop plasmashell[4296]: Could not load Plasma Calendar Plugin:  "/usr/lib/qt/plugins/plasmacalendarplugins/astronomicalevents.so"
+Dec 13 11:22:38 FedoraLaptop plasmashell[4296]: "The shared library was not found."
+Dec 13 11:22:38 FedoraLaptop plasmashell[4296]: Could not load Plasma Calendar Plugin:  "/usr/lib/qt/plugins/plasmacalendarplugins/holidaysevents.so"
+Dec 13 11:22:38 FedoraLaptop plasmashell[4296]: "The shared library was not found."
+rahq_05@FedoraLaptop:~$ 
+
