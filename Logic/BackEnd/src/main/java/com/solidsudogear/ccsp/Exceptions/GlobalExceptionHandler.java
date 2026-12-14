@@ -16,4 +16,16 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleFileStorage(FileStorageException e) {
         return ResponseEntity.internalServerError().body(e.getMessage());
     }
+
+    // the request reached the server but the file content or its declared type was rejected -> caller's fault
+    @ExceptionHandler(FileContentException.class)
+    public ResponseEntity<String> handleFileContent(FileContentException e) {
+        return ResponseEntity.badRequest().body(e.getMessage());
+    }
+
+    // the request reached the server but the file size was rejected -> caller's fault
+    @ExceptionHandler(FileSizeException.class)
+    public ResponseEntity<String> handleFileSize(FileSizeException e) {
+        return ResponseEntity.badRequest().body(e.getMessage());
+    }
 }
