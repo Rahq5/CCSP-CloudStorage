@@ -76,6 +76,8 @@ public class uploadingServiceImp implements uploadingService {
         // i put this to handle the exceptions 
         Path filePath = Paths.get(uploadDir +File.separator+file.getOriginalFilename());
 
+        
+        serviceHelper.validateFile(file);
         // check if file is empty 
         if (file.isEmpty()){
            throw new EmptyFileException("file is empty");
@@ -103,8 +105,7 @@ public class uploadingServiceImp implements uploadingService {
                 dbException.addSuppressed(cleanupEx);
             }
                 throw new FileStorageException("Upload failed while saving metadata; stored file was rolled back: " +
-                    file.getOriginalFilename(),
-                    dbException);
+                    file.getOriginalFilename());
             
         }
         return file.getOriginalFilename();

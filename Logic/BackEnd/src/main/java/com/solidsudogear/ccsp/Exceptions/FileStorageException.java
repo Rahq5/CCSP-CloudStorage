@@ -1,8 +1,9 @@
 package com.solidsudogear.ccsp.Exceptions;
 
 
-public class FileStorageException extends RuntimeException {
-    public FileStorageException(String message, Throwable cause) {
-        super(message, cause);
+public class FileStorageException extends FileValidationException{
+
+    public FileStorageException(String message){
+        super(message);
     }
 }

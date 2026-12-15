@@ -1,11 +1,9 @@
 package com.solidsudogear.ccsp.Exceptions;
 
-public class FileSizeException extends RuntimeException {
+public class FileSizeException extends FileValidationException {
     public FileSizeException(String message) {
         super(message);
     }
 
-    public FileSizeException(String message, Throwable cause) {
-        super(message, cause);
-    }
+    
 }
