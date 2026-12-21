@@ -169,6 +169,9 @@ public class ServiceHelper {
         // to make the path in order to select the path of outputStream
         Path filePath = Paths.get(uploadDir +File.separator+file.getOriginalFilename());
 
+        System.out.println("##### "+filePath);
+        System.out.println("##### "+ filePath.getParent());
+
         try{
             if(filePath.getParent() != null){
             Files.createDirectories(filePath.getParent());
