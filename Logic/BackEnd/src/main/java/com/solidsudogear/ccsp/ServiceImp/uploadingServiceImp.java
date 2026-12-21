@@ -78,10 +78,7 @@ public class uploadingServiceImp implements uploadingService {
 
         
         serviceHelper.validateFile(file);
-        // check if file is empty 
-        if (file.isEmpty()){
-           throw new EmptyFileException("file is empty");
-        }
+        
 
         FileDto fileDto = fileDto_to_fileMetaData(file);
 

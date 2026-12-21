@@ -11,8 +11,6 @@ import java.nio.file.StandardOpenOption;
 import java.util.Locale;
 
 import org.apache.tika.Tika;
-import org.apache.tika.exception.TikaException;
-import org.apache.tika.io.TikaInputStream;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.InvalidMediaTypeException;
@@ -77,8 +75,23 @@ public class ServiceHelper {
 
     }
 
+    //checks file size before processing it to the disk 
+    public void detectFileSize(MultipartFile file){
+        
+        if (file.getSize() <= 0){
+            throw new FileSizeException("ERROR: File is empty");
+        }
 
-    // fixed: removed unnecessary `throws IOException` (IO errors are caught and converted to FileContentException below)
+        if (file.getSize() > systemConstants.MAX_BYTES){
+
+            //throw new FileSizeException("ERROR: File exceeded the maximum size");
+
+            // DELETE THIS : this supposed to be for testing only
+            throw new FileSizeException("File exceeds the maximum size of " + systemConstants.MAX_BYTES+ " bytes, received " + file.getSize());
+        }
+    }
+
+    
     public void detectFileContentType(MultipartFile file) {
 
         // to check here:
@@ -109,25 +122,25 @@ public class ServiceHelper {
             throw new FileContentException("ERROR: File has invalid content");
         }
 
-        // check if real file type content is in allow list
+        // check if real file type content matches the one in the header 
         try (InputStream stream = file.getInputStream()) {
 
         String actualType = tika.detect(stream, file.getOriginalFilename()).toLowerCase();
 
-        if (!systemConstants.DETECTED_ALLOW_LIST.contains(actualType)) {
-            throw new FileContentException("ERROR: File has invalid content");
-        }
-
+    
         // check if header and real content type matches, if it doesnt it means it got missed with
         // check the bytes agree with what the client declared; a mismatch means the declared Content-Type is a lie, not a mistake
         if (!actualType.equalsIgnoreCase(rawContentType)) {
             throw new FileContentException("ERROR: File has invalid content");
         }
 
-        }catch(IOException e){
+        if (!systemConstants.DETECTED_ALLOW_LIST.contains(actualType)) {
             throw new FileContentException("ERROR: File has invalid content");
         }
 
+        }catch(IOException e){
+            throw new FileContentException("ERROR: File has invalid content");
+        }
 
     }
     
@@ -136,67 +149,16 @@ public class ServiceHelper {
     // fixed: removed unnecessary `throws IOException` so callers (e.g. uploadingServiceImp) aren't forced to handle a checked exception that is never propagated
     public void validateFile(MultipartFile file) {
 
-        detectFileContentType(file);
+        // flow order is:
+        // 1. check file name and extinsion
+        // 2. check size 
+        // 3. check content type
+        // if all of these checks passed then it's good to go
+
         detectFileNameAndExtension(file);
-        
-        /*
-        Exceptions used:
-        - FileNameException
-        - FileExtinsionException
-        - FileContentExcepion
-        - FileSizeException
+        detectFileSize(file);
+        detectFileContentType(file);
 
-
-        ##########################################################
-        validations list
-
-        filename:
-        - must match ^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$   ->  system throws FileNameException #DONE
-        - if file name has a null or empty value, system throws FileNameException #DONE
-        - if file name has an extinsion out of allow-list, system throws FileExtinsionException #DONE
-        - if file name has a leading dot like ".record" is rejected, system should throw FileNameException #DONE
-        - extension = substring after the LAST dot, lower-cased, must be in EXT_ALLOW_LIST, if not in list throw FileExtinsionException #DONE
-        - if file name has double extensions like (records.pdf.exe), throws FileExtensionException #DONE
-
-        content-type:
-        - wildcard type or subtype -> FileContentException
-
-        - header should be checked if they were malformed, system throws FileContentExcepion
-            - null -> FileContentException            (MediaType.parseMediaType(null) throws IllegalArgumentException)
-            - malformed -> FileContentException       (InvalidMediaTypeException)
-            
-        - real file type should be detected and checked if if in allow list         #DONE
-            - detected = Tika.detect(stream, name)
-            - detected not in DETECTED_ALLOW_LIST -> FileContentException   (unknown => application/octet-stream => rejected)
-            - detected != declaredType (lower-cased) -> FileContentException
-        
-
-        size: 
-        - size should be between 0 and MAX-SIZE 
-            - size <= 0 -> FileSizeException
-            - size > MAX_SIZE (per purpose, long) -> FileSizeException
-            - global gate is spring.servlet.multipart.max-file-size / max-request-size; this code does NOT run when those are crossed
-            - @ExceptionHandler(MultipartException.class) -> 413, otherwise the client gets 500
-
-
-        */
-
-        // // ##########################################################
-        // // size validation
-
-        // // check the part is not empty; 0 bytes passes every "<= MAX" comparison and would be stored as a useless row
-        // if (file.getSize() <= 0) {
-        //     throw new FileSizeException("File is empty");
-        // }
-
-        // // check the part does not exceed the per-file cap; long is used because a size can pass Integer.MAX_VALUE
-        // // NOTE: the global gate is spring.servlet.multipart.max-file-size / max-request-size, which rejects before this method is entered
-        // if (file.getSize() > systemConstants.MAX_BYTES) {
-        //     throw new FileSizeException("File exceeds the maximum size of " + systemConstants.MAX_BYTES
-        //             + " bytes, received " + file.getSize());
-        // }
-
-        
     } 
 
     // this detects the real file contwnt and compare it to the allow list , only triggers exceptions if something wrong
@@ -218,7 +180,10 @@ public class ServiceHelper {
         try(
             // establish stream input to the received file and output to destination
             InputStream inputStream = file.getInputStream();
-            OutputStream outputStream = Files.newOutputStream(filePath, StandardOpenOption.CREATE);
+            OutputStream outputStream = Files.newOutputStream(filePath, 
+                StandardOpenOption.CREATE,
+            StandardOpenOption.TRUNCATE_EXISTING,
+            StandardOpenOption.WRITE);
 
         ){
             // declare the byte counter and loop of reading the bytes
