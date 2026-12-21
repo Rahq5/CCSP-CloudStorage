@@ -7,8 +7,10 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.util.Locale;
+import java.util.UUID;
 
 import org.apache.tika.Tika;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -161,46 +163,62 @@ public class ServiceHelper {
 
     } 
 
-    // this detects the real file contwnt and compare it to the allow list , only triggers exceptions if something wrong
+    //streaming file bytes to disk
+    // receives the multipart file and returns the name it saved in 
+    public String streamToDisk(MultipartFile file){ 
 
-     // streaming files bytes to disk
-    public void streamToDisk(MultipartFile file){
+        // ----Getting things ready for copying part----
 
-        // to make the path in order to select the path of outputStream
-        Path filePath = Paths.get(uploadDir +File.separator+file.getOriginalFilename());
-
-        System.out.println("##### "+filePath);
-        System.out.println("##### "+ filePath.getParent());
+        Path folder = Paths.get(uploadDir);
+        // declare a variable for a temp file
+        // reason: to eliminate the risk when writing gets interrupted, so file is partially written and not deleted on failure
+        Path temp;
 
         try{
-            if(filePath.getParent() != null){
-            Files.createDirectories(filePath.getParent());
-        }
+            // create folder if missing
+            Files.createDirectories(folder);
+
+            // create a file with unique name
+            temp = Files.createTempFile(folder, "upload-", ".part"); 
+            
         }catch(IOException e){
-            throw new FileStorageException("Could not create the directory where the uploaded files will be stored.");
+            throw new FileStorageException("ERROR: Could not prepare the upload directory: " + e.getMessage());
         }
 
-        try(
-            // establish stream input to the received file and output to destination
-            InputStream inputStream = file.getInputStream();
-            OutputStream outputStream = Files.newOutputStream(filePath, 
-                StandardOpenOption.CREATE,
-            StandardOpenOption.TRUNCATE_EXISTING,
-            StandardOpenOption.WRITE);
+        // --- Copying part ---
+        try{
+            try(
+                //read source
+                InputStream inputStream = file.getInputStream();
 
-        ){
-            // declare the byte counter and loop of reading the bytes
-            byte[] Buffer = new byte[BufferSize];
-            int bytesRead; 
+                //destination u gonna write file into 
+                OutputStream outputStream = Files.newOutputStream(temp);
+            ){
+                byte[] buffer = new byte[BufferSize];
+                int bytesRead;
 
-            while((bytesRead = inputStream.read(Buffer) ) !=-1 ){
-                outputStream.write(Buffer, 0, bytesRead);
+                //fills the buffer, saves the count and repeast until no data left
+                while((bytesRead = inputStream.read(buffer)) != -1){
+
+                    //writes only what just read 
+                    outputStream.write(buffer, 0, bytesRead);
+                }
+            } // streams are closed here, before the move
+
+            String name = UUID.randomUUID().toString(); // never use the client's name as a path
+
+            //rename the file
+            Files.move(temp, folder.resolve(name), StandardCopyOption.ATOMIC_MOVE);
+            return name;
+
+        }catch(IOException e){
+            throw new FileStorageException("ERROR: Failed to store file: " + e.getMessage());
+        }finally{
+            try{
+                Files.deleteIfExists(temp); // removes the partial file after a failure
+            }catch(IOException ignored){
+                // a failed cleanup must not hide the original error
             }
-
-        } catch(IOException e){
-            throw new FileStorageException("Failed to store file: " + e.getMessage());
- 
         }
-    }
-   
+}
 }
