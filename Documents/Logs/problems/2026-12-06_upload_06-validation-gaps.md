@@ -19,9 +19,11 @@
 
 > Fix:
 
-- 1.1. TBD (planned before first demo publish).
-- 1.2. TBD (planned before first demo publish).
-- 1.3. TBD (planned before first demo publish).
+- 1.1. `validateFile()` now checks filename/null/blank/pattern and extension via `detectFileNameAndExtension()`; `uploading()` no longer relies on `file.isEmpty()` for name validation.
+- 1.2. `detectFileContentType()` and `detectFileSize()` added and wired in `validateFile()`.
+- 1.3. TBD (buffer size still not validated).
 
 > Done:
-- 1. Not done.
+- 1.1. Done (verified 2026-12-21). Filename/extension validation is active.
+- 1.2. Done (verified 2026-12-21). Content-type and size validation are active.
+- 1.3. Not done. `buffer.size.upload` / `BufferSize` still has no guard.

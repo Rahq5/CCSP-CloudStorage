@@ -17,7 +17,7 @@
 
 > Fix:
 
-- 1.1. TBD (planned before first demo publish).
+- 1.1. Partial. `GlobalExceptionHandler` now handles `MaxUploadSizeExceededException` (413), `FileSizeException` (413), `FileStorageException` (500 generic), `MultipartException` (400 malformed), and `FileValidationException` (400 fallback).
 
 > Done:
-- 1. Not done.
+- 1. Partial (verified 2026-12-21). Main upload custom exceptions and framework size/multipart cases are mapped. Still not covered explicitly: `DataAccessException`/DB errors, ModelMapper mapping exceptions, `InvalidPathException`/`NullPointerException`, and other unexpected runtime errors (currently fall to Spring Boot default).

@@ -19,9 +19,11 @@
 - 1.3. The older error-surface problem log no longer matches the current handler.
 
 > Fix:
-- 1.1. TBD — split storage exceptions from validation exceptions when the error policy is revisited.
-- 1.2. TBD — return a generic message for storage failures.
-- 1.3. TBD — update the older log after the error policy is settled.
+- 1.1. Added a dedicated `FileStorageException` handler returning 500 (`GlobalExceptionHandler.java`).
+- 1.2. Storage handler returns generic `"File storage failed"` (no exception message/path).
+- 1.3. Updated `2026-12-06_upload_08-error-surface.md` to reflect current handler state.
 
 > Done:
-- 1. Not done. Audit only; no files under `Logic/BackEnd` were modified.
+- 1.1. Done (verified 2026-12-21). `FileStorageException` -> 500 generic body.
+- 1.2. Done (verified 2026-12-21). No `e.getMessage()` returned for storage failures.
+- 1.3. Done (verified 2026-12-21). Old log updated; note that non-custom exceptions (DB/mapping/multipart parsing edge cases outside handlers) may still fall through to default Spring handling.

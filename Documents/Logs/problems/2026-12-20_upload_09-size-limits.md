@@ -21,10 +21,10 @@
 - 1.4. `GlobalExceptionHandler` has no handler for `MultipartException` / `MaxUploadSizeExceededException`, so the documented outcome "-> 413" is not implemented.
 
 > Fix:
-- 1.1. TBD — owner defers the size fix to later.
-- 1.2. TBD — owner defers the size fix to later.
-- 1.3. TBD (comment correction; no code change made during this audit).
-- 1.4. TBD — add an explicit 413 handler when the size policy is implemented.
+- 1.1. Added `detectFileSize()` and wired it into `validateFile()` (`ServiceHelper.java`).
+- 1.2. Set framework gate to `max-file-size=55MB` / `max-request-size=60MB` above the 50 MiB app cap (`application.properties`).
+- 1.3. Corrected the `file-size-threshold=0` comment in `application.properties`.
+- 1.4. Added handlers for `MaxUploadSizeExceededException` and `FileSizeException` (413), plus `MultipartException` (400) and `FileStorageException` (500 generic).
 
 > Done:
-- 1. Not done. Audit only; no files under `Logic/BackEnd` were modified.
+- 1. Done (verified 2026-12-21). Size checks run in `validateFile()` (`detectFileNameAndExtension` -> `detectFileSize` -> `detectFileContentType`). Config gate is 55MB/60MB, threshold comment corrected, and GlobalExceptionHandler maps size/storage/multipart as above.
